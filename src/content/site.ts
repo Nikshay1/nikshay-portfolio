@@ -10,6 +10,7 @@ export const person = {
   city: "Delhi, India",
   email: "nikshayyadav.intern@gmail.com",
   availability: "Available full-time from January 2027",
+  resume: "/Nikshay-Yadav-Resume.pdf",
   links: [
     { label: "GitHub", href: "https://github.com/Nikshay1" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/nikshayyadav/" },
@@ -59,7 +60,7 @@ export const intro = {
     },
     {
       tag: "Biosky backend",
-      figure: "100",
+      figure: "105",
       line: "routes ported to TypeScript",
       tone: "cobalt",
       motif: "dots",
@@ -149,7 +150,7 @@ export const work: Work[] = [
     type: "Go, Kubernetes",
     year: "2026",
     result: "19 merged pull requests",
-    note: "Function timeouts, a data race fix and the first step of moving the end-to-end tests to Go. Member of the kptdev org.",
+    note: "Function timeouts for render and eval, safer package publishing and the first step of moving the end-to-end tests to Go. Member of the kptdev org.",
     poster: { figure: "19", line: "merged pull requests", tone: "cobalt" },
     href: "https://github.com/search?q=author%3ANikshay1+is%3Apr+is%3Amerged+org%3Akptdev&type=pullrequests",
   },
@@ -158,9 +159,9 @@ export const work: Work[] = [
     org: "Biosky",
     type: "Backend",
     year: "2026–now",
-    result: "100 routes ported to TypeScript",
-    note: "Moving the production backend from JavaScript to Express 5, Kysely and Zod, with 380+ tests.",
-    poster: { figure: "100", line: "routes ported to TypeScript", tone: "lime" },
+    result: "105 routes ported to TypeScript",
+    note: "Moving the production backend from JavaScript to Express 5, Kysely and Zod, with 2,200+ tests.",
+    poster: { figure: "105", line: "routes ported to TypeScript", tone: "lime" },
   },
   {
     title: "Market volatility with LLMs",
@@ -210,7 +211,7 @@ export const results = [
   { value: "2", step: 1, label: "people using Cortexa to communicate" },
   { value: "Top 25", step: 2, label: "in India at the Goldman Sachs Hackathon 2025" },
   { value: "1565", step: 0, label: "highest Codeforces rating (Specialist)" },
-  { value: "380+", step: 2, label: "tests written for Biosky's new backend" },
+  { value: "2,200+", step: 2, label: "tests written for Biosky's new backend" },
 ];
 
 export const about = {

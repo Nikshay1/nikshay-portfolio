@@ -37,6 +37,7 @@ import { about, hero, person, results, rewrite, seo, work } from "../content/sit
         <li>Status: {person.availability}</li>
         <li>Email: <a href={`mailto:${person.email}`}>{person.email}</a></li>
         {person.links.map((l) => <li>{l.label}: <a href={l.href}>{l.href}</a></li>)}
+        <li>Resume: <a href={person.resume}>PDF</a></li>
         <li>Same content as Markdown: <a href="/llms.txt">/llms.txt</a></li>
         <li>Designed version for people: <a href="/">home page</a></li>
       </ul>

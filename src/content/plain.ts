@@ -13,6 +13,7 @@ export function portfolioMarkdown(siteUrl: string) {
     `- Status: ${person.availability}`,
     `- Email: ${person.email}`,
     ...person.links.map((l) => `- ${l.label}: ${l.href}`),
+    `- Resume (PDF): ${siteUrl.replace(/\/$/, "")}${person.resume}`,
     `- Designed portfolio: ${siteUrl}`,
     "",
   );

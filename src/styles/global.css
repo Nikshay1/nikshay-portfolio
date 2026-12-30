@@ -627,6 +627,16 @@ html:not(.js) .rw-state {
   margin-top: 0.9em;
 }
 
+.resume {
+  display: flex;
+  gap: 1.4em;
+}
+
+.resume a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .about-cols {
   display: grid;
   grid-template-columns: 1fr 1.5fr;

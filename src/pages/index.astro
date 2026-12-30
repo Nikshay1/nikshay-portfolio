@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import photo from "../assets/portrait.jpg";
 import Intro from "../components/Intro.astro";
 import NameBar from "../components/NameBar.astro";
-import { about, headings, hero, person, results, rewrite, work } from "../content/site";
+import { about, headings, hero, look, person, results, work } from "../content/site";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const figureSize = (s: string) => (s.length <= 3 ? "xl" : s.length <= 4 ? "lg" : s.length <= 6 ? "md" : "words");
@@ -32,17 +32,33 @@ const figureSize = (s: string) => (s.length <= 3 ? "xl" : s.length <= 4 ? "lg" :
       </a>
     </section>
 
-    <section class="rewrite" aria-label="Before and after">
-      <div class="rw-stick wrap">
-        <div class="rw-top">
-          <p>{rewrite.label}</p>
-          <p class="mute">{rewrite.caption}</p>
-          <p class="rw-state">Before</p>
-        </div>
-        <div class="rw-stage">
-          <p class="rw-sent rw-before">{rewrite.before}</p>
-          <p class="rw-sent rw-after">{rewrite.after}</p>
-        </div>
+    <section class="look" aria-label="How Cortexa works">
+      <div class="lk-top wrap">
+        <p>{look.label}</p>
+        <p class="mute">{look.caption}</p>
+      </div>
+      <div class="lk-film">
+        <video
+          muted
+          playsinline
+          controls
+          preload="none"
+          width="1920"
+          height="1080"
+          poster="/film/cortexa-end.jpg"
+          src="/film/cortexa.mp4"
+          data-start="/film/cortexa-start.jpg"
+          data-tall="/film/cortexa-tall"
+          aria-label={look.film}
+        ></video>
+        <button class="lk-btn" type="button" hidden>Pause</button>
+      </div>
+      <div class="lk-foot wrap">
+        <p class="lk-end">
+          {look.end}{" "}
+          <a href={look.link.href} target="_blank" rel="noopener">{look.link.text}</a>
+        </p>
+        <p class="lk-credit mute"><a href="/film/credits.txt">3D model credits</a></p>
       </div>
     </section>
 

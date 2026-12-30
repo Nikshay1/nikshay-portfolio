@@ -294,68 +294,77 @@ main {
   transform: translateX(4px);
 }
 
-/* ---------- rewrite ---------- */
+/* ---------- look ---------- */
 
-/* Without JS or with reduced motion, the two sentences simply stack. */
-.rw-top {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--g);
+.lk-top,
+.lk-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px var(--g);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-.rw-top p:nth-child(1) { grid-column: span 3; }
-.rw-top p:nth-child(2) { grid-column: span 6; font-weight: 500; }
-.rw-top p:nth-child(3) { grid-column: span 3; text-align: right; }
-
-.rw-stage {
-  display: grid;
-  gap: 48px;
-  margin-top: 48px;
+.lk-film {
+  position: relative;
+  margin: 20px 0;
+  background: #1c1714;
 }
 
-.rw-sent {
-  max-width: 15em;
-  font-size: clamp(32px, 6.6vw, 112px);
-  font-weight: 600;
-  line-height: 0.94;
-  letter-spacing: -0.05em;
+.lk-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 100svh;
+  object-fit: cover;
 }
 
-.rw-before {
-  color: var(--mute);
+.lk-btn {
+  position: absolute;
+  right: var(--g);
+  bottom: var(--g);
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 14px/1 var(--sans);
+  cursor: pointer;
 }
 
-html.js .rewrite:not(.is-static) {
-  height: 260vh;
-}
-
-html.js .rewrite:not(.is-static) .rw-stick {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  display: flex;
-  flex-direction: column;
-  padding-top: calc(var(--g) + 64px);
-  padding-bottom: var(--g);
-}
-
-html.js .rewrite:not(.is-static) .rw-stage {
-  flex: 1;
-  align-items: center;
-  margin: 0;
-}
-
-html.js .rewrite:not(.is-static) .rw-sent {
-  grid-area: 1 / 1;
-}
-
-.rewrite.is-static .rw-state,
-html:not(.js) .rw-state {
+.lk-btn[hidden] {
   display: none;
+}
+
+.lk-end {
+  max-width: 26em;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.lk-foot a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.lk-end a {
+  white-space: nowrap;
+}
+
+.lk-credit {
+  align-self: flex-end;
+  font-weight: 500;
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .lk-film video {
+    aspect-ratio: 3 / 4;
+  }
 }
 
 /* ---------- work ---------- */
@@ -993,7 +1002,8 @@ html.js:not(.skip-intro) body {
   right: 0;
   transform: translateY(-50%);
   padding: 0.28em var(--g);
-  font-size: clamp(20px, 2.5vw, 36px);
+  /* On phones, small enough to keep the tagline on one line. */
+  font-size: min(3.9vw, clamp(20px, 2.5vw, 36px));
   border-block: 1px solid rgba(255, 255, 255, 0.28);
 }
 
@@ -1434,18 +1444,6 @@ html.js:not(.skip-intro) body {
 
   :root {
     --step: 5%;
-  }
-
-  .rw-top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    row-gap: 4px;
-  }
-
-  .rw-top p:nth-child(2) {
-    order: 3;
-    width: 100%;
   }
 
   .ix-row {

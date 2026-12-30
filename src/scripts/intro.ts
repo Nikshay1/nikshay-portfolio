@@ -2,9 +2,9 @@ import { gsap } from "gsap";
 
 // The opening film, plays once per browser session; any key or click skips it.
 //   1. A browser bar loads, its loading line turns into a dot, the dot drops
-//      into the bar as the caret and types.
-//   2. The bar becomes a glass strip over a blurred photo of me, with the
-//      tagline.
+//      into the bar as the caret and types the tagline's first word.
+//   2. The bar becomes a glass strip over a blurred photo of me, where the
+//      rest of the tagline is typed.
 //   3. The photo shrinks into a chip asking "Looking for an engineer?".
 //   4. A question types itself with the camera following, then pulls back to
 //      show a wheel of things I build.
@@ -43,12 +43,12 @@ export function runIntro(onDone: () => void) {
   // lets the page finish its load work, which would otherwise stutter the start.
   const tl = gsap.timeline({ delay: 0.25, onUpdate: q.render });
   tl.add(pillScene(el), 0)
-    .add(bandScene(el), 2.75)
-    .add(questionScene(q), 5.31)
-    .add(searchScene(el, q), 7.88)
-    .add(cardsScene(el, q), 8.96)
-    .add(endScene(el), 10.76)
-    .add(wipe, 12.71);
+    .add(bandScene(el), 2.75 + WORD_HOLD)
+    .add(questionScene(q), 5.31 + WORD_HOLD + LINE_HOLD)
+    .add(searchScene(el, q), 7.88 + WORD_HOLD + LINE_HOLD)
+    .add(cardsScene(el, q), 8.96 + WORD_HOLD + LINE_HOLD)
+    .add(endScene(el), 10.76 + WORD_HOLD + LINE_HOLD)
+    .add(wipe, 12.71 + WORD_HOLD + LINE_HOLD);
 
   function wipe() {
     gsap.to(".e-line", { opacity: 0, filter: "blur(8px)", duration: 0.34, ease: "power2.in" });
@@ -76,6 +76,10 @@ export function runIntro(onDone: () => void) {
 }
 
 const SHARP = "blur(0px)";
+
+// Extra seconds to read the first word in the bar, then the whole tagline.
+const WORD_HOLD = 0.3;
+const LINE_HOLD = 1.3;
 
 // The bar is built larger than it first shows (see .op-pill in the CSS) and
 // scaled down, so the camera can push in without its GPU layer going soft.
@@ -128,7 +132,7 @@ function pillScene(el: HTMLElement) {
   t.set(scene, { opacity: 1 })
     .set(".pl-mark", { xPercent: -50, yPercent: -50, y: u * 2.7 })
     .set(".pl", { scale: PILL_REST })
-    .fromTo(scene, { scale: 1 }, { scale: 1.07, duration: 2.95, ease: "none" }, 0)
+    .fromTo(scene, { scale: 1 }, { scale: 1.07, duration: 2.95 + WORD_HOLD, ease: "none" }, 0)
     // The bar focuses in from left to right, its details a beat behind it.
     .fromTo(
       ".pl-btn, .pl-bar",
@@ -187,7 +191,7 @@ function pillScene(el: HTMLElement) {
         caretTo(edge(count.n));
       },
     }, 2.46)
-    .to(scene, { opacity: 0, scale: 1.09, filter: "blur(12px)", duration: 0.2, ease: "power2.in" }, 2.72)
+    .to(scene, { opacity: 0, scale: 1.09, filter: "blur(12px)", duration: 0.2, ease: "power2.in" }, 2.72 + WORD_HOLD)
     .set(scene, { display: "none" });
   return t;
 }
@@ -227,10 +231,10 @@ function bandScene(el: HTMLElement) {
     .set(caret, { x: edge(start) })
     .fromTo(".b-strip", { opacity: 0, filter: "blur(10px)", scaleY: 0.86 }, { opacity: 1, filter: SHARP, scaleY: 1, duration: 0.24, ease: "power3.out" }, 0)
     // The photo never stops turning and pushing in.
-    .fromTo(".b-img", { scale: 1.06, rotate: -2 }, { scale: 1.2, rotate: 2.5, duration: 1.12, ease: "none" }, 0)
+    .fromTo(".b-img", { scale: 1.06, rotate: -2 }, { scale: 1.2, rotate: 2.5, duration: 1.12 + LINE_HOLD, ease: "none" }, 0)
     .to(count, {
       n: letters.length,
-      duration: 0.46,
+      duration: 1.05,
       ease: "none",
       onUpdate: () => {
         type(count.n);
@@ -240,24 +244,24 @@ function bandScene(el: HTMLElement) {
     // The photo comes up behind the strip and the strip turns to clear glass.
     .to(".b-veil", { opacity: 0, duration: 0.56, ease: "power2.inOut" }, 0.2)
     .to(".b-glass", { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 0.3)
-    .to(caret, { opacity: 0, duration: 0.16 }, 0.58)
+    .to(caret, { opacity: 0, duration: 0.16 }, 0.58 + LINE_HOLD)
     // The words drift apart and melt away, last one first.
-    .to(".b-word", { x: (i: number) => i * u * 0.32, duration: 0.56, ease: "sine.in" }, 0.6)
-    .to(".b-word", { opacity: 0, filter: "blur(6px)", duration: 0.22, stagger: { each: 0.06, from: "end" }, ease: "power2.in" }, 0.84)
-    .to(".b-strip", { opacity: 0, duration: 0.16 }, 1.14)
+    .to(".b-word", { x: (i: number) => i * u * 0.32, duration: 0.56, ease: "sine.in" }, 0.6 + LINE_HOLD)
+    .to(".b-word", { opacity: 0, filter: "blur(6px)", duration: 0.22, stagger: { each: 0.06, from: "end" }, ease: "power2.in" }, 0.84 + LINE_HOLD)
+    .to(".b-strip", { opacity: 0, duration: 0.16 }, 1.14 + LINE_HOLD)
     // Everything pulls back to a card holding the prompt...
-    .to(".b-clip", { clipPath: rect(card, card * 0.4), duration: 0.5, ease: "power4.inOut" }, 0.96)
-    .to(".b-img", { scale: fill(0.56, 7, card, card * 0.4), rotate: 7, duration: 0.54, ease: "power4.inOut" }, 0.96)
-    .to(".b-veil", { opacity: 0.42, duration: 0.36, ease: "power2.inOut" }, 1.1)
-    .fromTo(".b-ask", { opacity: 0, scale: 1.1, filter: "blur(7px)" }, { opacity: 1, scale: 1, filter: SHARP, duration: 0.36, ease: "power3.out" }, 1.26)
+    .to(".b-clip", { clipPath: rect(card, card * 0.4), duration: 0.5, ease: "power4.inOut" }, 0.96 + LINE_HOLD)
+    .to(".b-img", { scale: fill(0.56, 7, card, card * 0.4), rotate: 7, duration: 0.54, ease: "power4.inOut" }, 0.96 + LINE_HOLD)
+    .to(".b-veil", { opacity: 0.42, duration: 0.36, ease: "power2.inOut" }, 1.1 + LINE_HOLD)
+    .fromTo(".b-ask", { opacity: 0, scale: 1.1, filter: "blur(7px)" }, { opacity: 1, scale: 1, filter: SHARP, duration: 0.36, ease: "power3.out" }, 1.26 + LINE_HOLD)
     // ...which keeps shrinking, slowly, then quickly, down to a chip of glass.
-    .to(".b-clip", { clipPath: rect(card * 0.8, card * 0.32), duration: 0.8, ease: "none" }, 1.4)
-    .to(".b-img", { scale: fill(0.42, 4, card, card * 0.4), rotate: -4, duration: 0.8, ease: "none" }, 1.4)
-    .to(".b-ask", { opacity: 0, scale: 0.86, filter: "blur(5px)", duration: 0.18, ease: "power2.in" }, 2.06)
-    .to(".b-clip", { clipPath: rect(card * 0.34, card * 0.15), duration: 0.2, ease: "power3.inOut" }, 2.2)
-    .to(".b-img", { scale: fill(0.28, 22, card * 0.8, card * 0.32), rotate: -22, duration: 0.3, ease: "power3.out" }, 2.2)
-    .to(".b-clip", { clipPath: rect(card * 0.26, card * 0.12), duration: 0.14, ease: "none" }, 2.4)
-    .to(scene, { opacity: 0, filter: "blur(5px)", duration: 0.1 }, 2.49)
+    .to(".b-clip", { clipPath: rect(card * 0.8, card * 0.32), duration: 0.8, ease: "none" }, 1.4 + LINE_HOLD)
+    .to(".b-img", { scale: fill(0.42, 4, card, card * 0.4), rotate: -4, duration: 0.8, ease: "none" }, 1.4 + LINE_HOLD)
+    .to(".b-ask", { opacity: 0, scale: 0.86, filter: "blur(5px)", duration: 0.18, ease: "power2.in" }, 2.06 + LINE_HOLD)
+    .to(".b-clip", { clipPath: rect(card * 0.34, card * 0.15), duration: 0.2, ease: "power3.inOut" }, 2.2 + LINE_HOLD)
+    .to(".b-img", { scale: fill(0.28, 22, card * 0.8, card * 0.32), rotate: -22, duration: 0.3, ease: "power3.out" }, 2.2 + LINE_HOLD)
+    .to(".b-clip", { clipPath: rect(card * 0.26, card * 0.12), duration: 0.14, ease: "none" }, 2.4 + LINE_HOLD)
+    .to(scene, { opacity: 0, filter: "blur(5px)", duration: 0.1 }, 2.49 + LINE_HOLD)
     .set(scene, { display: "none" });
   return t;
 }

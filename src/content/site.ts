@@ -28,8 +28,8 @@ export const seo = {
 // from `work` and `results` below, so keep them in step.
 export const intro = {
   placeholder: "Search...",
-  typed: "building",
-  tagline: "Code That Gets Merged",
+  // The search bar types the first word, then the next scene finishes the line.
+  tagline: "Building Faster With AI, Without Cutting Corners",
   ask: "Looking for an engineer?",
   question: {
     before: "who can build",
@@ -103,13 +103,17 @@ export const headings = {
   ],
 };
 
-export const rewrite = {
-  label: "How I work",
-  caption: "The same engineer, before and after losing the buzzwords.",
-  before:
-    "Passionate developer leveraging cutting-edge AI to deliver innovative, scalable solutions.",
-  after:
-    "I find what's broken, fix it, test it, and stay with it until it's merged.",
+// One made-up scene that shows how Cortexa works. The gaze settles on the
+// first thing in `sees`. `step` hangs a line in, as in `hero`.
+export const look = {
+  label: "Cortexa",
+  caption: "An example of how someone with ALS can ask for water.",
+  sees: ["glass of water", "medicine", "tissues", "bananas", "cup"],
+  says: "Hey, can I have a glass of water?",
+  film:
+    "A first-person view: a lived-in room, then a table with a glass of water and a MacBook. The MacBook shows what the glasses see. Its pointer moves to the water and stays there, and it says: Hey, can I have a glass of water?",
+  end: "From a look to a spoken sentence in under 2 seconds, on about $200 of hardware.",
+  link: { text: "See Cortexa", href: "https://cortexa-website.vercel.app/" },
 };
 
 export type Work = {

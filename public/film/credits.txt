@@ -1,0 +1,20 @@
+The Cortexa film was made in Blender.
+
+Models under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
+resized, some parts and materials changed:
+
+- Apple MacBook Pro 16 inch 2021 by jc1245, CC BY 4.0
+  https://sketchfab.com/3d-models/apple-macbook-pro-16-inch-2021-6a42b31bac064b00a91fbfebec07c852
+- Tissue box by Ed C, CC BY 4.0
+  https://sketchfab.com/3d-models/tissue-box-f14a3c24388c4c2b8e4f3112ae9679c0
+- Medicines by T-Art, CC BY 4.0
+  https://sketchfab.com/3d-models/medicines-c071c69e73b0495692703cae47d21611
+- Medical Supplies Collection by Miguel Adão, CC BY 4.0
+  https://sketchfab.com/3d-models/medical-supplies-collection-eae9fc470e674c458791cf00b892340f
+- Pill Bottle by stfuaahil, CC BY 4.0
+  https://sketchfab.com/3d-models/pill-bottle-c5bfdf003ead4c4793f4e9b93a9b1b79
+
+Everything else, including the furniture, wood, fabrics and the view
+outside the window, is from Poly Haven (https://polyhaven.com), CC0.
+The finger marks, dust and scratches are from ambientCG
+(https://ambientcg.com), CC0.

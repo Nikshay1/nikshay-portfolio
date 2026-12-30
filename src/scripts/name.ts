@@ -48,6 +48,16 @@ export function initName() {
   });
   ScrollTrigger.addEventListener("refreshInit", measure);
 
+  // Without blending (see goo.ts) the header can't invert itself over the film.
+  const film = document.querySelector(".lk-film");
+  if (film)
+    ScrollTrigger.create({
+      trigger: film,
+      start: "top 40px",
+      end: "bottom 40px",
+      onToggle: (self) => bar.classList.toggle("over-film", self.isActive),
+    });
+
   // Hide the section links once the footer reaches the top, so they don't
   // sit on top of its column headings. The initials stay.
   const foot = document.querySelector(".site-foot");

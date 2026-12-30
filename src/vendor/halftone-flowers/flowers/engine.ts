@@ -12,6 +12,7 @@ import { PRINT_SPAWN, spawnScale } from "./spawn.js";
 
 const STEP = 1 / 60;
 const MAX_STEPS = 4;
+const STEPS_PER_DRAW = 2;
 
 /** Px/s below which the trail's head counts as stopped. */
 const STILL = 2;
@@ -296,6 +297,8 @@ export class FlowerEngine {
     this.raf = requestAnimationFrame(this.frame);
   }
 
+  private undrawn = 0;
+
   private frame = (now: number) => {
     const dt = Math.min(0.1, (now - this.last) / 1000);
     this.last = now;
@@ -308,7 +311,10 @@ export class FlowerEngine {
     }
     if (steps === MAX_STEPS) this.acc = 0;
     // The field only moves on a step; on screens above 60 Hz, frames without one would redraw the same picture.
-    if (steps || this.stale) {
+    // Drawing is the costly part, and a slow sway looks the same at half the rate.
+    this.undrawn += steps;
+    if (this.undrawn >= STEPS_PER_DRAW || this.stale) {
+      this.undrawn = 0;
       this.stale = false;
       this.draw();
     }

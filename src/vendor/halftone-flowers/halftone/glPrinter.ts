@@ -534,6 +534,31 @@ function padded(values: number[]) {
   return out;
 }
 
+/**
+ * Compiles the shaders ahead of time without waiting for them, so the browser
+ * has them cached when the first printer asks. Asking for a result here would block.
+ */
+export function warmUp() {
+  const gl = document.createElement("canvas").getContext("webgl2", OPTIONS);
+  if (!gl) return;
+  // One at a time, so no single frame waits on all four.
+  [DOTS, SHAPES, SPREAD, SET].forEach((fragment, i) => setTimeout(() => {
+    const program = gl.createProgram()!;
+    for (const [type, source] of [
+      [gl.VERTEX_SHADER, VERTEX],
+      [gl.FRAGMENT_SHADER, fragment],
+    ] as const) {
+      const shader = gl.createShader(type)!;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+    }
+    gl.linkProgram(program);
+    gl.flush();
+  }, i * 250));
+  setTimeout(() => gl.getExtension("WEBGL_lose_context")?.loseContext(), 5000);
+}
+
 /** Whether hardware WebGL2 compiles these shaders, tested on a spare canvas. */
 function tryOut() {
   const gl = document.createElement("canvas").getContext("webgl2", OPTIONS);

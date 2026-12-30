@@ -6,7 +6,7 @@ import { runIntro } from "./intro";
 import { initFlowers } from "./flowers";
 import { initLook } from "./look";
 import { initName } from "./name";
-import { initGoo, playGoo } from "./goo";
+import { initGoo, playGoo, slowFilters } from "./goo";
 import { initPosters } from "./posters";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -64,10 +64,10 @@ function playHero() {
 
 // Small text would turn to mush in the ink effect, so it just comes into focus.
 // On iPhones an animated CSS blur leaves stray magenta lines at the element's
-// edges, so WebKit gets a plain rise and fade instead.
+// edges, so WebKit gets a plain rise and fade instead. So does Firefox, for speed.
 function initFades() {
   const webkit = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-  const start = webkit ? { opacity: 0, y: 14 } : { opacity: 0, filter: "blur(10px)" };
+  const start = webkit || slowFilters ? { opacity: 0, y: 14 } : { opacity: 0, filter: "blur(10px)" };
   gsap.utils.toArray<HTMLElement>("[data-fade]").forEach((el) => {
     gsap.from(el, {
       ...start,

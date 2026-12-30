@@ -13,13 +13,6 @@ const OFF = -8;
 // thin to pass the threshold, so the text has vanished altogether.
 const SPREAD = 0.55;
 
-// Firefox and its relatives work these filters out on the processor, which
-// drops scrolling to about 12 frames a second. There, only the hero melts.
-export const slowFilters = /firefox/i.test(navigator.userAgent);
-// Blending over the page makes them redraw all of it on every scroll, so
-// global.css gives them a plain header and cursor.
-if (slowFilters) document.documentElement.classList.add("no-blend");
-
 let defs: SVGSVGElement | null = null;
 let uid = 0;
 
@@ -89,11 +82,6 @@ export function initGoo() {
 
 export function playGoo(el: HTMLElement | null, delay = 0) {
   if (!el) return;
-  if (slowFilters && el.dataset.goo !== "hero") {
-    el.style.visibility = "";
-    gsap.from(el, { opacity: 0, y: 14, duration: 1, delay, ease: "power2.out", clearProps: "opacity,transform" });
-    return;
-  }
   // Long paragraphs are split only now, so a resize before this can't leave
   // stale line breaks behind. Hand-set lines are already separate.
   const handset = [...el.querySelectorAll<HTMLElement>(":scope > .ln")];

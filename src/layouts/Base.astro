@@ -29,7 +29,7 @@ const share = full("/og.png");
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{seo.title}</title>
+    <title>{person.name}</title>
     <meta name="description" content={seo.description} />
     <meta name="author" content={person.name} />
     {page && <link rel="canonical" href={page} />}
@@ -44,7 +44,9 @@ const share = full("/og.png");
     <meta name="twitter:card" content="summary_large_image" />
     {share && <meta name="twitter:image" content={share} />}
     <meta name="theme-color" content="#f7f7f5" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Text-only portfolio for AI assistants" />
     <script is:inline>
       // Decide before first paint whether the search intro plays, so

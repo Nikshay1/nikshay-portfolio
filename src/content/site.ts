@@ -103,13 +103,19 @@ export const headings = {
   ],
 };
 
-export const rewrite = {
-  label: "How I work",
-  caption: "The same engineer, before and after losing the buzzwords.",
-  before:
-    "Passionate developer leveraging cutting-edge AI to deliver innovative, scalable solutions.",
-  after:
-    "I find what's broken, fix it, test it, and stay with it until it's merged.",
+// One made-up scene that shows how Cortexa works. The gaze settles on the
+// first thing in `sees`. `step` hangs a line in, as in `hero`.
+export const look = {
+  label: "Cortexa",
+  caption: "An example of how someone with ALS can ask for water.",
+  sees: [
+    { text: "glass of water", step: 0 },
+    { text: "table", step: 3 },
+    { text: "afternoon", step: 1 },
+  ],
+  says: "Could I have some water, please?",
+  end: "From a look to a spoken sentence in under 2 seconds, on about $200 of hardware.",
+  link: { text: "See Cortexa", href: "https://cortexa-website.vercel.app/" },
 };
 
 export type Work = {

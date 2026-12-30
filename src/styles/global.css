@@ -294,10 +294,10 @@ main {
   transform: translateX(4px);
 }
 
-/* ---------- rewrite ---------- */
+/* ---------- look ---------- */
 
-/* Without JS or with reduced motion, the two sentences simply stack. */
-.rw-top {
+/* Without JS or with reduced motion, the scene and the sentence simply stack. */
+.lk-top {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--g);
@@ -306,17 +306,17 @@ main {
   letter-spacing: -0.01em;
 }
 
-.rw-top p:nth-child(1) { grid-column: span 3; }
-.rw-top p:nth-child(2) { grid-column: span 6; font-weight: 500; }
-.rw-top p:nth-child(3) { grid-column: span 3; text-align: right; }
+.lk-top p:nth-child(1) { grid-column: span 3; }
+.lk-top p:nth-child(2) { grid-column: span 6; font-weight: 500; }
+.lk-top p:nth-child(3) { grid-column: span 3; text-align: right; }
 
-.rw-stage {
+.lk-stage {
   display: grid;
   gap: 48px;
   margin-top: 48px;
 }
 
-.rw-sent {
+.lk-type {
   max-width: 15em;
   font-size: clamp(32px, 6.6vw, 112px);
   font-weight: 600;
@@ -324,15 +324,71 @@ main {
   letter-spacing: -0.05em;
 }
 
-.rw-before {
-  color: var(--mute);
+.lk-view {
+  position: relative;
 }
 
-html.js .rewrite:not(.is-static) {
-  height: 260vh;
+.lk-word {
+  color: color-mix(in srgb, var(--ink) var(--ink-mix, 50%), var(--paper));
 }
 
-html.js .rewrite:not(.is-static) .rw-stick {
+/* Where the person is looking. The ring fills while they hold still. */
+.lk-gaze {
+  --held: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(26px, 3.6vw, 60px);
+  aspect-ratio: 1;
+  color: var(--accent);
+}
+
+.lk-gaze::after {
+  content: "";
+  position: absolute;
+  inset: 36%;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lk-gaze svg {
+  display: block;
+  width: 100%;
+  transform: rotate(-90deg);
+}
+
+.lk-gaze circle {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+}
+
+.lk-gaze .lk-fill {
+  stroke: currentColor;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--held));
+}
+
+.lk-end {
+  max-width: 26em;
+  margin-top: 48px;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.lk-end a {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+html.js .look:not(.is-static) {
+  height: 340vh;
+}
+
+html.js .look:not(.is-static) .lk-stick {
   position: sticky;
   top: 0;
   height: 100vh;
@@ -343,18 +399,24 @@ html.js .rewrite:not(.is-static) .rw-stick {
   padding-bottom: var(--g);
 }
 
-html.js .rewrite:not(.is-static) .rw-stage {
+html.js .look:not(.is-static) .lk-stage {
   flex: 1;
   align-items: center;
   margin: 0;
 }
 
-html.js .rewrite:not(.is-static) .rw-sent {
+html.js .look:not(.is-static) .lk-stage > * {
   grid-area: 1 / 1;
 }
 
-.rewrite.is-static .rw-state,
-html:not(.js) .rw-state {
+html.js .look:not(.is-static) .lk-end {
+  margin: 0;
+}
+
+.look.is-static .lk-state,
+.look.is-static .lk-gaze,
+html:not(.js) .lk-state,
+html:not(.js) .lk-gaze {
   display: none;
 }
 
@@ -1436,14 +1498,14 @@ html.js:not(.skip-intro) body {
     --step: 5%;
   }
 
-  .rw-top {
+  .lk-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     row-gap: 4px;
   }
 
-  .rw-top p:nth-child(2) {
+  .lk-top p:nth-child(2) {
     order: 3;
     width: 100%;
   }

@@ -4,10 +4,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { runIntro } from "./intro";
 import { initFlowers } from "./flowers";
+import { initLook } from "./look";
 import { initName } from "./name";
 import { initGoo, playGoo } from "./goo";
 import { initPosters } from "./posters";
-import { initRewrite } from "./rewrite";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -29,7 +29,7 @@ if (!reduced) {
 await document.fonts.ready;
 
 initName();
-initRewrite(!reduced);
+initLook(!reduced);
 initClock();
 initCopy();
 initAnchors();

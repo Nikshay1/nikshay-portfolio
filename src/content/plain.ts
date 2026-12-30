@@ -1,6 +1,6 @@
 // The whole portfolio as plain Markdown, for AI assistants and crawlers.
 // Built from the same data as the designed page, so the two never drift.
-import { about, hero, person, results, rewrite, seo, work } from "./site";
+import { about, hero, look, person, results, seo, work } from "./site";
 
 export function portfolioMarkdown(siteUrl: string) {
   const lines: string[] = [];
@@ -20,11 +20,15 @@ export function portfolioMarkdown(siteUrl: string) {
 
   add("## In one line", "", `${hero.lead} ${hero.accent}`, "");
   add(
-    "## How I work",
+    "## How Cortexa works",
     "",
-    `Before: "${rewrite.before}"`,
+    look.caption,
     "",
-    `After: "${rewrite.after}"`,
+    `- The camera sees: ${look.sees.map((w) => w.text).join(", ")}`,
+    `- They hold their gaze on: ${look.sees[0].text}`,
+    `- Cortexa says: "${look.says}"`,
+    "",
+    look.end,
     "",
   );
 

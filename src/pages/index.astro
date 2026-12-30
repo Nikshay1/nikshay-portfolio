@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import photo from "../assets/portrait.jpg";
 import Intro from "../components/Intro.astro";
 import NameBar from "../components/NameBar.astro";
-import { about, headings, hero, person, results, rewrite, work } from "../content/site";
+import { about, headings, hero, look, person, results, work } from "../content/site";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const figureSize = (s: string) => (s.length <= 3 ? "xl" : s.length <= 4 ? "lg" : s.length <= 6 ? "md" : "words");
@@ -32,17 +32,28 @@ const figureSize = (s: string) => (s.length <= 3 ? "xl" : s.length <= 4 ? "lg" :
       </a>
     </section>
 
-    <section class="rewrite" aria-label="Before and after">
-      <div class="rw-stick wrap">
-        <div class="rw-top">
-          <p>{rewrite.label}</p>
-          <p class="mute">{rewrite.caption}</p>
-          <p class="rw-state">Before</p>
+    <section class="look" aria-label="How Cortexa works">
+      <div class="lk-stick wrap">
+        <div class="lk-top">
+          <p>{look.label}</p>
+          <p class="mute">{look.caption}</p>
+          <p class="lk-state" aria-hidden="true">Look</p>
         </div>
-        <div class="rw-stage">
-          <p class="rw-sent rw-before">{rewrite.before}</p>
-          <p class="rw-sent rw-after">{rewrite.after}</p>
+        <div class="lk-stage">
+          <div class="lk-view">
+            <p class="lk-scene lk-type">
+              {look.sees.map((w) => <span class="ln lk-word" style={`--i:${w.step}`}>{w.text} </span>)}
+            </p>
+            <span class="lk-gaze" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"></circle><circle class="lk-fill" cx="20" cy="20" r="17" pathLength="1"></circle></svg>
+            </span>
+          </div>
+          <p class="lk-said lk-type">“{look.says}”</p>
         </div>
+        <p class="lk-end">
+          {look.end}{" "}
+          <a href={look.link.href} target="_blank" rel="noopener">{look.link.text}</a>
+        </p>
       </div>
     </section>
 

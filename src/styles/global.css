@@ -1055,7 +1055,8 @@ html.js:not(.skip-intro) body {
   right: 0;
   transform: translateY(-50%);
   padding: 0.28em var(--g);
-  font-size: clamp(20px, 2.5vw, 36px);
+  /* On phones, small enough to keep the tagline on one line. */
+  font-size: min(3.9vw, clamp(20px, 2.5vw, 36px));
   border-block: 1px solid rgba(255, 255, 255, 0.28);
 }
 

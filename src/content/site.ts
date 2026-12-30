@@ -28,8 +28,8 @@ export const seo = {
 // from `work` and `results` below, so keep them in step.
 export const intro = {
   placeholder: "Search...",
-  typed: "building",
-  tagline: "Code That Gets Merged",
+  // The search bar types the first word, then the next scene finishes the line.
+  tagline: "Building Faster With AI, Without Cutting Corners",
   ask: "Looking for an engineer?",
   question: {
     before: "who can build",

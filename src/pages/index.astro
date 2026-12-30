@@ -33,27 +33,32 @@ const figureSize = (s: string) => (s.length <= 3 ? "xl" : s.length <= 4 ? "lg" :
     </section>
 
     <section class="look" aria-label="How Cortexa works">
-      <div class="lk-stick wrap">
-        <div class="lk-top">
-          <p>{look.label}</p>
-          <p class="mute">{look.caption}</p>
-          <p class="lk-state" aria-hidden="true">Look</p>
-        </div>
-        <div class="lk-stage">
-          <div class="lk-view">
-            <p class="lk-scene lk-type">
-              {look.sees.map((w) => <span class="ln lk-word" style={`--i:${w.step}`}>{w.text} </span>)}
-            </p>
-            <span class="lk-gaze" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"></circle><circle class="lk-fill" cx="20" cy="20" r="17" pathLength="1"></circle></svg>
-            </span>
-          </div>
-          <p class="lk-said lk-type">“{look.says}”</p>
-        </div>
+      <div class="lk-top wrap">
+        <p>{look.label}</p>
+        <p class="mute">{look.caption}</p>
+      </div>
+      <div class="lk-film">
+        <video
+          muted
+          playsinline
+          controls
+          preload="none"
+          width="1920"
+          height="1080"
+          poster="/film/cortexa-end.jpg"
+          src="/film/cortexa.mp4"
+          data-start="/film/cortexa-start.jpg"
+          data-tall="/film/cortexa-tall"
+          aria-label={look.film}
+        ></video>
+        <button class="lk-btn" type="button" hidden>Pause</button>
+      </div>
+      <div class="lk-foot wrap">
         <p class="lk-end">
           {look.end}{" "}
           <a href={look.link.href} target="_blank" rel="noopener">{look.link.text}</a>
         </p>
+        <p class="lk-credit mute"><a href="/film/credits.txt">3D model credits</a></p>
       </div>
     </section>
 

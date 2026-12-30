@@ -108,12 +108,10 @@ export const headings = {
 export const look = {
   label: "Cortexa",
   caption: "An example of how someone with ALS can ask for water.",
-  sees: [
-    { text: "glass of water", step: 0 },
-    { text: "table", step: 3 },
-    { text: "afternoon", step: 1 },
-  ],
-  says: "Could I have some water, please?",
+  sees: ["glass of water", "medicine", "tissues", "bananas", "cup"],
+  says: "Hey, can I have a glass of water?",
+  film:
+    "A first-person view: a lived-in room, then a table with a glass of water and a MacBook. The MacBook shows what the glasses see. Its pointer moves to the water and stays there, and it says: Hey, can I have a glass of water?",
   end: "From a look to a spoken sentence in under 2 seconds, on about $200 of hardware.",
   link: { text: "See Cortexa", href: "https://cortexa-website.vercel.app/" },
 };

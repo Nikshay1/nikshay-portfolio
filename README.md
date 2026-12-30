@@ -20,4 +20,6 @@ npm run build    # static site in dist/
 
 The opening film plays once per browser session, and any key or click skips it. Visitors who prefer reduced motion get the same content without it.
 
+The Cortexa film is in `public/film/`: one cut for desktop, a taller one for phones, and their first and last frames as posters. `credits.txt` there lists the 3D models used; keep it with the film.
+
 The footer flowers are [halftone-flowers](https://github.com/LucasHJin/halftone-flowers) by Lucas Jin (MIT), copied into `src/vendor/`.

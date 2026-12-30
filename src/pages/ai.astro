@@ -48,8 +48,8 @@ import { about, hero, look, person, results, seo, work } from "../content/site";
       <h2>How Cortexa works</h2>
       <p>{look.caption}</p>
       <ul>
-        <li>The camera sees: {look.sees.map((w) => w.text).join(", ")}</li>
-        <li>They hold their gaze on: {look.sees[0].text}</li>
+        <li>The camera sees: {look.sees.join(", ")}</li>
+        <li>They hold their gaze on: {look.sees[0]}</li>
         <li>Cortexa says: “{look.says}”</li>
       </ul>
       <p>{look.end}</p>

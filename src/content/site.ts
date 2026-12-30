@@ -9,7 +9,7 @@ export const person = {
   focus: "AI agents, backends, open source",
   city: "Delhi, India",
   email: "nikshayyadav.intern@gmail.com",
-  availability: "Available full-time from January 2027",
+  availability: "Available full-time from June 2027",
   resume: "/Nikshay-Yadav-Resume.pdf",
   links: [
     { label: "GitHub", href: "https://github.com/Nikshay1" },
@@ -224,7 +224,7 @@ export const about = {
   paragraphs: [
     "I'm Nikshay. I build LLM agents, the backends behind them, and tools for other engineers.",
     "I started Cortexa to help people with ALS speak again. Most of my other work happens in public, in pull requests reviewed by the people who maintain Grafana, kpt and Kestra.",
-    "I'm finishing my computer science degree at DTU, and I'm available full-time from January 2027.",
+    "I'm finishing my computer science degree at DTU, and I'm free for full-time work from June 2027.",
   ],
   services: [
     "LLM & multi-agent systems",
